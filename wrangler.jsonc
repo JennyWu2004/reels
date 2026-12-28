@@ -1,0 +1,9 @@
+{
+  "name": "reels",
+  "main": "cf/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // 部署前先跑 cf/build.mjs：把網頁檔複製到 dist，影片切成小段
+  "build": { "command": "node cf/build.mjs" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/v/*"] }
+}

@@ -1,0 +1,16 @@
+// 把要公開的檔案放進 dist。影片切成 1 MB 一段，worker.js 再依瀏覽器要的範圍送出
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+
+const PART = 1 << 20, sizes = {};
+rmSync('dist', { recursive: true, force: true });
+mkdirSync('dist');
+for (const f of ['index.html', 'form.html', 'games.js', 'coins.json', 'img', 'try']) if (existsSync(f)) cpSync(f, 'dist/' + f, { recursive: true });
+for (const f of readdirSync('v').filter(f => /^\d\d\.mp4$/.test(f))) {
+  const no = f.slice(0, 2), b = readFileSync('v/' + f);
+  sizes[no] = b.length;
+  mkdirSync('dist/part/' + no, { recursive: true });
+  for (let i = 0; i * PART < b.length; i++) writeFileSync(`dist/part/${no}/${i}.bin`, b.subarray(i * PART, (i + 1) * PART));
+}
+writeFileSync('dist/_headers', '/*\n  X-Robots-Tag: noindex\n/img/*\n  Cache-Control: public, max-age=31536000, immutable\n/try/img/*\n  Cache-Control: public, max-age=31536000, immutable\n');
+writeFileSync('cf/sizes.json', JSON.stringify(sizes));
+console.log(Object.keys(sizes).length + ' 支影片');

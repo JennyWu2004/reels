@@ -1,0 +1,4 @@
+dist/
+.wrangler/
+cf/sizes.json
+node_modules/
