@@ -12,7 +12,7 @@
 <script>
 const q = new URLSearchParams(location.search), two = v => /^\d\d$/.test(v || '') ? v : '';
 const u = new URL('https://script.google.com/macros/s/AKfycbyWC_7ZYGGnHtsErOQmt5V77jWaUagmqg4Fk87GdKMU478aFf38XxM-0LQWB9j2tO6C/exec');
-if (two(q.get('f'))) { u.searchParams.set('h', q.get('f')); u.searchParams.set('a', q.get('a') === 'ok' ? 'ok' : 'edit'); }
+if (two(q.get('f'))) { u.searchParams.set('h', q.get('f')); u.searchParams.set('a', ['ok', 'note'].includes(q.get('a')) ? q.get('a') : 'edit'); }
 else if (q.get('new')) u.searchParams.set('new', '1');
 else { u.searchParams.set('p', 'site'); if (two(q.get('h'))) u.searchParams.set('h', q.get('h')); }
 const f = document.createElement('iframe');
