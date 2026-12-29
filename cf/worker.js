@@ -32,7 +32,7 @@ async function send(env, url, no, a, b, out) {
 
 export default {
   async fetch(req, env, ctx) {
-    const no = (/^\/v\/(\d\d)\.mp4$/.exec(new URL(req.url).pathname) || [])[1], size = sizes[no];
+    const no = (/^\/v\/(\d\dn?)\.mp4$/.exec(new URL(req.url).pathname) || [])[1], size = sizes[no];
     if (!size) return new Response('Not found', { status: 404 });
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
     const h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400', 'X-Robots-Tag': 'noindex' };

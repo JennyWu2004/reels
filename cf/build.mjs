@@ -5,8 +5,8 @@ const PART = 1 << 20, sizes = {};
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
 for (const f of ['index.html', 'form.html', 'games.js', 'coins.json', 'img', 'try']) if (existsSync(f)) cpSync(f, 'dist/' + f, { recursive: true });
-for (const f of readdirSync('v').filter(f => /^\d\d\.mp4$/.test(f))) {
-  const no = f.slice(0, 2), b = readFileSync('v/' + f);
+for (const f of readdirSync('v').filter(f => /^\d\dn?\.mp4$/   /* 編號後面有 n：還沒換上的新版，只給測試版用 */.test(f))) {
+  const no = f.slice(0, -4), b = readFileSync('v/' + f);
   sizes[no] = b.length;
   mkdirSync('dist/part/' + no, { recursive: true });
   for (let i = 0; i * PART < b.length; i++) writeFileSync(`dist/part/${no}/${i}.bin`, b.subarray(i * PART, (i + 1) * PART));
