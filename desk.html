@@ -135,7 +135,7 @@ h2,dialog h3{color:var(--gold)}
 #sv{font-size:14px;color:var(--mute);min-width:4.5em;text-align:right}.hb{display:flex;align-items:center;gap:12px}
 .lk{max-width:400px;margin:9vh auto 0;padding:34px 26px 26px;text-align:center}.lk h2{font-size:26px}.lk form{display:grid;gap:12px;margin-top:20px}.lk input{width:100%;min-height:56px;border:1px solid var(--rim);border-radius:14px;background:#0a1f1a;text-align:center;font-size:24px;letter-spacing:.3em}.lk .btn{min-height:54px;border-radius:99px;font-size:18px}.lk p{min-height:1.6em;margin-top:12px;color:#ffc9b8}.lk a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold)}
 @media(max-width:600px){.tabs{width:100%}.tabs button{font-size:17px}.bar{min-height:76px}.bar img{height:42px}.ev{background:none;box-shadow:none}header{align-items:center}.hb{width:100%;flex-direction:row-reverse;justify-content:flex-end}#sv{text-align:left}.ev b{white-space:normal;overflow-wrap:anywhere;font-size:12px;letter-spacing:-.3px;line-height:1.25}.ev.bad{box-shadow:none}.day{padding:3px 0}}
-#fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:14px}#fl button{display:flex;align-items:center;gap:14px;padding:9px 16px 9px 9px;border:1px solid var(--rim);border-radius:40px;background:rgba(10,31,26,.5);text-align:left;touch-action:manipulation}#fl button:hover{border-color:var(--gold)}#fl img{width:52px;height:52px}#fl b{flex:1;font-size:17px}#fl span{color:var(--gold);font-size:14px;white-space:nowrap}
+#fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:14px}#fl button{display:flex;align-items:center;gap:14px;padding:9px 16px 9px 9px;border:1px solid var(--rim);border-radius:40px;background:rgba(10,31,26,.5);text-align:left;touch-action:manipulation}#fl button:hover{border-color:var(--gold)}#fl img{width:52px;height:52px}#fl b{flex:1;font-size:17px}#fl span{color:var(--gold);font-size:14px;white-space:nowrap;text-align:right}#fl small{display:block;font-size:13px;color:var(--mute)}.cnt{color:var(--gold)}
 #pv{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;background:#0b1f19}.pr{flex:none;display:flex;align-items:center;gap:8px;width:100%;max-width:520px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 10px 0}.pr b{flex:1;text-align:center;color:var(--gold);font:900 19px/1.3 var(--serif)}.pt{padding:8px 10px}.pt button{flex:1;min-height:44px;border:1px solid var(--rim);border-radius:99px;font-size:15px}.pt [aria-pressed=true]{background:var(--gold);color:#17271f;font-weight:700}#pv iframe{flex:1;min-height:0;width:100%;max-width:480px;margin:auto;border:0;border-top:1px solid var(--rim);background:var(--bg)}
 @media(max-width:600px){.tabs button{padding:8px 0;font-size:16px}}
 </style></head><body><div class="bar"><a href="./" aria-label="回到首頁"><img src="img/b9f92678ddd4.webp" alt="優雅謀殺"></a><button class="btn soft" id="out" hidden>登出</button></div>
@@ -145,15 +145,15 @@ h2,dialog h3{color:var(--gold)}
 <div class="hb"><span id="sv" role="status"></span><button class="btn" id="undo" disabled>復原上一步</button></div></header>
 <div id="msg" role="status"><span id="msgt">讀取中…</span><button class="btn" id="msgx" hidden>取消</button></div>
 <div class="tabs" role="tablist"><button id="t1" role="tab" aria-controls="vo">排順序</button><button id="t2" role="tab" aria-controls="vc">月曆</button><button id="t3" role="tab" aria-controls="vr">回覆紀錄</button><button id="t4" role="tab" aria-controls="vf">新膠卷</button></div>
-<div id="vo" role="tabpanel"><section class="pap"><div class="hd"><h2>發布順序</h2><button class="btn" id="cps">複製名單</button></div><p class="hint">要調整的話，直接拖到新的位置（手機請按住再拖），或點一位再點要放的位置。半透明的是還沒定版，頭貼上會寫目前狀態。</p><div id="seq"></div></section>
+<div id="vo" role="tabpanel"><section class="pap"><div class="hd"><h2>發布順序</h2><button class="btn" id="cps">複製名單</button></div><p class="hint">要調整的話，直接拖到新的位置（手機請按住再拖），或點一位再點要放的位置。半透明的是還沒定版，頭貼上會寫目前狀態。</p><p class="hint cnt"></p><div id="seq"></div></section>
 <section class="pap"><div class="hd"><h2>還沒排進順序</h2><span id="pl"></span></div><p class="hint">點一下，就會加到順序的最後面。</p><div id="pool"></div>
 <form id="nf"><input id="nn" maxlength="20" autocomplete="off" placeholder="未建檔的主持人名字" aria-label="未建檔的主持人名字"><button class="btn">新增</button></form></section></div>
 <div id="obar" hidden><span id="ot"></span><div><button class="btn" id="ob">往前</button><button class="btn" id="oa">往後</button><button class="btn" id="ox">移出</button><button class="btn" id="oc">取消</button></div></div>
 <div id="vc" role="tabpanel"><main><section class="pap" id="cal" aria-label="月曆"></section></main>
 <div class="low"><section class="pap"><div class="hd"><h2>日期一覽</h2><button class="btn" id="copy">複製</button></div><div id="order"></div></section>
-<section class="pap"><h2>全部主持人</h2><p class="hint">有人定版了，把狀態改成「已定版」，就會恢復正常顯示，日期不變。</p><div id="all"></div></section></div></div>
+<section class="pap"><h2>全部主持人</h2><p class="hint">狀態會依主持人最新的回覆自動更新，不用自己改。</p><p class="hint cnt"></p><div id="all"></div></section></div></div>
 <div id="vr" role="tabpanel" hidden><section class="pap"><div class="hd"><h2 id="wt">還沒回覆</h2><button class="btn soft" id="rr">重新讀取</button></div><p class="hint" id="rm" role="status"></p><div id="wait"></div></section>
-<section class="pap" id="rs" hidden><div class="hd"><h2>主持人的回覆</h2><button class="btn soft" id="rx">全部展開</button></div><p class="hint">標籤是本人最後一次的選擇。新版做好後，要等本人再按一次「沒問題」才會改變。</p><div id="rf"></div><div id="rl"></div></section></div>
+<section class="pap" id="rs" hidden><div class="hd"><h2>主持人的回覆</h2><button class="btn soft" id="rx">全部展開</button></div><p class="hint">標籤是目前的進度。換上新版影片後，等本人再按一次「沒問題」，就會自動變成「已定版」。</p><div id="rf"></div><div id="rl"></div></section></div>
 <div id="vf" role="tabpanel" hidden><section class="pap"><div class="hd"><h2>主持人看到的畫面</h2><span id="fn"></span></div><p class="hint">點一位，看對方收到通知、看完影片後和個人頁的樣子。內容跟網頁同步，可以重複看，按鈕不會真的送出，也不會留下紀錄。</p><div id="fl"></div></section></div></div>
 <div id="pv" role="dialog" aria-modal="true" aria-labelledby="pn" hidden><div class="pr"><button class="btn soft" id="pb">回名單</button><b id="pn"></b><button class="btn soft" id="px">下一位</button></div><div class="pr pt" id="pt"><button data-k="hall">收到通知</button><button data-k="end">看完影片後</button><button data-k="page">個人頁</button></div></div>
 <dialog id="dlg" aria-labelledby="dt"><div class="hd"><h2 id="dt"></h2><button class="btn" id="dx">完成</button></div>
@@ -164,14 +164,21 @@ const API='https://script.google.com/macros/s/AKfycbyWC_7ZYGGnHtsErOQmt5V77jWaUa
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const N='圍巾,Pero,詠玥,Scott/威佑,尚,黑熊,小剛,+N,劉禎,蔘蔘,Quanna,Miü,Jennny,小八,辰辰,竣仁,他口,Kelly,NECO,龍龍,Joy,Sabrina,Hank,嗡嗡,免免,塔莎,Biubiu 穗槍,艾栗,阿兒-R2,DIYA'.split(',');
 const BASE=N.map((_,i)=>String(i+1).padStart(2,'0'));let ID=BASE;
-const ST={final:'已定版',edit:'影片修改中',none:'尚未確認影片',new:'未建檔'},TAG={edit:['影片','修改中'],none:['尚未','確認影片'],new:['未建檔']},W='日一二三四五六';
+const ST={final:'已定版',auto:'已定版（截止未回覆）',wait:'新版待本人確認',edit:'影片修改中',ask:'回覆需要你看一下',none:'尚未回覆',new:'未建檔'},TAG={wait:['新版','待確認'],edit:['影片','修改中'],ask:['請看','回覆'],none:['尚未','回覆'],new:['未建檔']},HAND=['final','edit','none','new'],UNTIL='2026-12-30T23:59:59+08:00',W='日一二三四五六';
 const HOL={'2027-01-01':'元旦','2027-02-05':'除夕','2027-02-06':'初一','2027-02-07':'初二','2027-02-08':'初三','2027-02-14':'情人節','2027-02-28':'228'};
 const START='2027-01-01',END='2027-02-28';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=s=>{const a=s.split('-');return new Date(+a[0],a[1]-1,+a[2])},lab=s=>{const d=D(s);return `${d.getMonth()+1}/${d.getDate()}（${W[d.getDay()]}）`};
+const FL=[{"no":"07","name":"小剛","v":9,"at":"2026-12-29 17:46:04"},{"no":"10","name":"蔘蔘","v":12,"at":"2026-12-29 17:46:04"},{"no":"11","name":"Quanna","v":4,"at":"2026-12-29 17:46:04"},{"no":"15","name":"辰辰","v":11,"at":"2026-12-30 11:04:45"},{"no":"16","name":"竣仁","v":13,"at":"2026-12-29 17:46:04"},{"no":"18","name":"Kelly","v":13,"at":"2026-12-30 11:04:45"},{"no":"22","name":"Sabrina","v":9,"at":"2026-12-29 17:46:04"},{"no":"23","name":"Hank","v":9,"at":"2026-12-29 17:46:04"},{"no":"24","name":"嗡嗡","v":9,"at":"2026-12-29 17:46:04"},{"no":"27","name":"Biubiu 穗槍","v":10,"at":"2026-12-29 18:01:23"},{"no":"28","name":"艾栗","v":7,"at":"2026-12-29 19:07:56","done":1},{"no":"29","name":"阿兒-R2","v":10,"at":"2026-12-30 11:04:45"},{"no":"30","name":"DIYA","v":10,"at":"2026-12-30 11:04:45"}];let rd={},at={};
 let H={},days={},seq=[],seqHad=0,ready=0,view='order',cur=null,sel=null,open=null,undo=[],noteWas='',dragging=null,plan={},slots=[];
 const h=i=>H[i]||{},name=i=>typeof h(i).name==='string'?h(i).name:N[+i-1]||'？';
-const st=i=>ST[h(i).status]?h(i).status:'none',fin=i=>st(i)==='final'?1:0;
+// 主持人的狀態一律依試算表最新回覆和新版影片的上線時間判斷（live()），不用人工改；只有未建檔的人用存檔裡的狀態
+let LV={};const st=i=>BASE.includes(i)?LV[i]||'none':HAND.includes(h(i).status)?h(i).status:'none',fin=i=>/^(final|auto)$/.test(st(i))?1:0;
+const pad=t=>String(t||'').replace(/ (\d):/,' 0$1:');
+function live(){const last={},ed={},now=Date.now()>Date.parse(UNTIL);rd.sum.slice(1).forEach(r=>{if(r[0]&&/要修改|沒問題/.test(r[2]))last[String(r[0]).padStart(2,'0')]=[r[2],pad(r[3])]});
+ rd.log.slice(1).forEach(r=>{const i=String(r[1]||'').padStart(2,'0'),t=pad(r[0]);if(r[3]==='要修改'&&(ed[i]||'')<t)ed[i]=t});
+ LV={};for(const i of BASE){const l=last[i],f=FL.find(x=>x.no===i);
+  LV[i]=!l?(f?'wait':now?'auto':'none'):f&&f.at>l[1]?(f.done?'final':'wait'):l[0]==='要修改'?'edit':!ed[i]||f&&f.at>ed[i]?'final':'ask'}}
 // 日期由順序推算：從 START 起一天一位，跳過「不發」的日子。週一到週四 12:00，週五到週日 19:00。
 const time=s=>{const w=D(s).getDay();return w===0||w>4?'19:00':'12:00'};
 function calc(){slots=[];for(const d=D(START);iso(d)<=END;d.setDate(d.getDate()+1))if(!days[iso(d)]?.skip)slots.push(iso(d));plan={};seq.forEach((i,k)=>{if(slots[k])plan[slots[k]]=i})}
@@ -214,34 +221,36 @@ $('nf').onsubmit=e=>{e.preventDefault();const v=$('nn').value.trim();if(!v||!rea
 function go(v){view=v;const o=v==='order';$('vo').hidden=!o;$('vc').hidden=v!=='cal';$('vr').hidden=v!=='reply';$('vf').hidden=v!=='film';$('t4').setAttribute('aria-selected',v==='film');$('t1').setAttribute('aria-selected',o);$('t2').setAttribute('aria-selected',v==='cal');$('t3').setAttribute('aria-selected',v==='reply');if(v==='reply')readReplies();$('lead').textContent=v==='film'?'影片更新後，主持人本人會看到的通知和畫面。':v==='reply'?'主持人送出的修改、確認和留言原文，打開時會讀最新內容。':o?'排好誰先發、誰後發，月曆會自動照順序填上日期。':'日期照順序自動填：週一到週四 12:00，週五到週日 19:00。點一天，可以換順序、設定不發或寫備註。';sel=null;cur=null;draw()}
 $('t1').onclick=()=>go('order');$('t2').onclick=()=>go('cal');$('t3').onclick=()=>go('reply');$('t4').onclick=()=>go('film');
 // 新膠卷：用網頁本身的預覽模式打開，換新版後會自動一起更新
-window.DESK=1;const FL=[{"no":"07","name":"小剛","v":9},{"no":"10","name":"蔘蔘","v":12},{"no":"11","name":"Quanna","v":4},{"no":"15","name":"辰辰","v":11},{"no":"16","name":"竣仁","v":13},{"no":"18","name":"Kelly","v":13},{"no":"22","name":"Sabrina","v":9},{"no":"23","name":"Hank","v":9},{"no":"24","name":"嗡嗡","v":9},{"no":"27","name":"Biubiu 穗槍","v":10},{"no":"28","name":"艾栗","v":7},{"no":"29","name":"阿兒-R2","v":10},{"no":"30","name":"DIYA","v":10}];let fi=0,fk='end',fback=null;
+window.DESK=1;let fi=0,fk='end',fback=null;
 const src=(k,n)=>`./?up=${n}${k==='end'?'&end=1':''}&r=${Date.now()}#${k==='hall'?'hosts':'host-'+n}`;
 function pvShow(){const h=FL[fi],f=el('iframe');f.title=h.name+' 的畫面';f.allow="autoplay; fullscreen 'none'";f.src=src(fk,h.no);$('pv').querySelector('iframe')?.remove();$('pv').append(f);$('pv').hidden=false;document.documentElement.style.overflow='hidden';$('pn').textContent=h.name;for(const b of $('pt').children)b.setAttribute('aria-pressed',b.dataset.k===fk)}
 function pvHide(){$('pv').hidden=true;$('pv').querySelector('iframe')?.remove();document.documentElement.style.overflow='';if(fback?.isConnected)fback.focus({preventScroll:true})}
-$('fn').textContent=FL.length+' 位';$('fl').replaceChildren(...(FL.length?FL.map((h,k)=>{const b=el('button');b.append(face(h.no),el('b','',h.name),el('span','',`第 ${h.v} 版`));b.onclick=()=>{fi=k;fk='end';fback=b;pvShow();$('pb').focus()};return b}):[el('p','hint','目前沒有更新的影片。')]));
+$('fn').textContent=FL.length+' 位';const drawF=()=>$('fl').replaceChildren(...(FL.length?FL.map((h,k)=>{const b=el('button'),q=el('span');q.append(el('span','',`第 ${h.v} 版`),el('small','',ready?ST[st(h.no)]:''));b.append(face(h.no),el('b','',h.name),q);b.onclick=()=>{fi=k;fk='end';fback=b;pvShow();$('pb').focus()};return b}):[el('p','hint','目前沒有更新的影片。')]));
 $('pb').onclick=pvHide;$('px').onclick=()=>{fi=(fi+1)%FL.length;pvShow()};$('pt').onclick=e=>{const b=e.target.closest('button');if(b){fk=b.dataset.k;pvShow()}};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pv').hidden)pvHide()});
 // 回覆紀錄：登入後由 Apps Script 讀試算表，內容不存進這個網頁
-let rd={},at={},rfil='全部',rErr='',reading=0;const rOpen=new Set();
-async function readReplies(){if(reading)return;reading=1;const b=$('rr');b.disabled=true;b.textContent='讀取中…';drawR(1);try{const o=await ask({op:'replies'}),k=JSON.stringify(o),same=rd._k===k;rd.log=o.log;rd.sum=o.sum;rd._k=k;at.log=at.sum=Date.now();rErr='';drawR(same)}catch(e){rErr='這次沒有讀到，請稍後按「重新讀取」。';drawR(1)}reading=0;b.disabled=false;b.textContent='重新讀取'}
+let drawn='',rfil='全部',rErr='',reading=0;const rOpen=new Set();
+const got=o=>{rd.log=o.log;rd.sum=o.sum;rd._k=JSON.stringify(o);at.log=at.sum=Date.now();live()};
+async function readReplies(){if(reading)return;reading=1;const b=$('rr');b.disabled=true;b.textContent='讀取中…';drawR(1);try{const o=await ask({op:'replies'}),k=JSON.stringify(o),same=rd._k===k;got(o);rErr='';if(!same&&ready)draw();drawR(same)}catch(e){rErr='這次沒有讀到，請稍後按「重新讀取」。';drawR(1)}reading=0;b.disabled=false;b.textContent='重新讀取'}
 $('rr').onclick=readReplies;
-const pad=t=>String(t||'').replace(/ (\d):/,' 0$1:'),when=t=>{const m=pad(t).match(/^(\d+)-(\d+)-(\d+) (\d\d:\d\d)/);return m?lab(m[1]+'-'+m[2]+'-'+m[3])+m[4]:String(t||'')};
+const when=t=>{const m=pad(t).match(/^(\d+)-(\d+)-(\d+) (\d\d:\d\d)/);return m?lab(m[1]+'-'+m[2]+'-'+m[3])+m[4]:String(t||'')};
 const sg=x=>el('span','sg'+(x==='要修改'?' m':x==='留言'?' c':''),x);
+const tg=i=>el('span','sg'+({edit:' m',ask:' m',wait:' c'}[st(i)]||''),ST[st(i)]);
 const rich=t=>{const p=el('p');for(const x of String(t).split(/(https:\/\/[^\s]+)/))if(x.startsWith('https://')){const a=el('a','',x);a.href=x;a.target='_blank';a.rel='noopener';p.append(a)}else p.append(x);return p};
 function drawR(same){const ok=rd.log&&rd.sum;$('rs').hidden=!ok;
  const t=ok?new Date(Math.min(at.log,at.sum)):null,due=ok&&rd.sum[0]?.[6];
  $('rm').textContent=[rErr,ok?`讀取時間 ${lab(iso(t))}${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}。`+(due?`填寫截止 ${due}。`:''):rErr?'':'正在讀取…'].filter(Boolean).join(' ');
- if(!ok){$('wt').textContent='還沒回覆';$('wait').replaceChildren();return}if(same)return;
+ if(!ok){$('wt').textContent='還沒回覆';$('wait').replaceChildren();return}const dk=rd._k+JSON.stringify(LV);if(same&&dk===drawn)return;drawn=dk;
  const hd=rd.log[0],by={};rd.log.slice(1).forEach((r,k)=>{const i=String(r[1]||'').padStart(2,'0');if(r[0]||r[3])(by[i]??=[]).push({r,k,t:pad(r[0])})});
  for(const i in by)by[i].sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:b.k-a.k);
  const sum={};rd.sum.slice(1).forEach(r=>{if(r[0])sum[String(r[0]).padStart(2,'0')]=r[2]||''});
  const no=Object.keys(sum).filter(i=>!by[i]).sort();$('wt').textContent=no.length?`還沒回覆，${no.length} 位`:'大家都回覆了';
  $('wait').replaceChildren(...no.map(i=>{const w=el('span');w.append(face(i),name(i));return w}));
- const all=Object.keys(by).sort((a,b)=>by[a][0].t<by[b][0].t?1:-1),state=i=>sum[i]||by[i].find(x=>x.r[3]!=='留言')?.r[3]||'';
- const F={全部:all,要修改:all.filter(i=>state(i)==='要修改'),沒問題:all.filter(i=>state(i)==='沒問題'),有寫留言:all.filter(i=>by[i].some(x=>x.r[hd.indexOf('其他')]))};
+ const all=Object.keys(by).sort((a,b)=>by[a][0].t<by[b][0].t?1:-1),is=(...a)=>all.filter(i=>a.includes(st(i)));
+ const F={全部:all,已定版:is('final','auto'),新版待確認:is('wait'),修改中:is('edit','ask'),有寫留言:all.filter(i=>by[i].some(x=>x.r[hd.indexOf('其他')]))};
  $('rf').replaceChildren(...Object.keys(F).map(f=>{const b=el('button','',`${f} ${F[f].length}`);b.setAttribute('aria-pressed',f===rfil);b.onclick=()=>{rfil=f;drawR()};return b}));
  const L=F[rfil];
  $('rl').replaceChildren(...(L.length?L.map(i=>{const d=el('details'),s=el('summary'),t=el('div','t',name(i)),a=by[i];d.dataset.i=i;d.open=rOpen.has(i);d.ontoggle=()=>{d.open?rOpen.add(i):rOpen.delete(i);lbl()};
-  t.append(el('small','',when(a[0].r[0])+(a.length>1?`，共 ${a.length} 次`:'')));s.append(face(i),t,sg(state(i)));d.append(s);
+  t.append(el('small','',when(a[0].r[0])+(a.length>1?`，共 ${a.length} 次`:'')));s.append(face(i),t,tg(i));d.append(s);
   for(const {r} of a){const e=el('div','rp'),w=el('div','w');w.append(sg(r[3]||'未填'),when(r[0]));e.append(w);let n=0;
    for(let c=4;c<r.length;c++){if(!r[c])continue;n++;e.append(el('h4','',hd[c]||'其他欄位'));
     if(hd[c]==='照片'){const p=el('p');String(r[c]).split(/\s+/).filter(Boolean).forEach((u,k)=>{if(k)p.append('\n');if(u.startsWith('https://')){const l=el('a','','照片 '+(k+1));l.href=u;l.target='_blank';l.rel='noopener';p.append(l)}else p.append(u)});e.append(p)}else e.append(rich(r[c]))}
@@ -266,13 +275,13 @@ function draw(){calc();drawSeq();const now=iso(new Date());
   c.setAttribute('aria-label',lab(s)+' '+(i?name(i)+(fin(i)?'':`（${ST[st(i)]}）`):off?'不發':'還沒排'));c.replaceChildren(...k)}
  $('cal').classList.toggle('pick',!!sel);
  const o=seq.filter(dateOf);$('order').replaceChildren(...(o.length?o.map((i,k)=>{const r=el('div','row'+(fin(i)?'':' ghost')),t=el('div','t',name(i)),s=dateOf(i);t.append(el('small','',lab(s)+time(s)+(fin(i)?'':'，'+ST[st(i)])));r.append(el('span','n',k+1),face(i),t);return r}):[el('p','hint','排好順序後，這裡會列出日期。')]));
- $('copy').disabled=!o.length;drawAll();
+ $('copy').disabled=!o.length;drawAll();drawF();const cn=ready?[['已定版',i=>fin(i)],['新版待本人確認',i=>st(i)==='wait'],['影片修改中',i=>st(i)==='edit'],['回覆需要你看一下',i=>st(i)==='ask'],['尚未回覆',i=>st(i)==='none'],['未建檔',i=>st(i)==='new']].map(([t,f])=>[t,ID.filter(f).length]).filter(x=>x[1]).map(x=>`${x[0]} ${x[1]} 位`).join('、'):'';for(const q of document.querySelectorAll('.cnt'))q.textContent=cn;
  if(ready){if(sel)say(`要把「${name(sel)}」換到哪一天？其他人會跟著順移。`,1);else if(!$('msgx').hidden)say('')}
  if(open)inside()}
 let allKey='';
-function drawAll(){const k=ID.map(i=>i+name(i)).join()+ready;if(k!==allKey){allKey=k;$('all').replaceChildren(...ID.map(i=>{const r=el('div','row'),q=el('select');q.id='st'+i;q.disabled=!ready;q.setAttribute('aria-label',name(i)+' 狀態');for(const v in ST)if(v!=='new'||!BASE.includes(i)){const o=el('option','',ST[v]);o.value=v;q.append(o)}q.onchange=()=>putHost(i,{status:q.value});r.append(face(i),el('div','t',name(i)),q);
+function drawAll(){const k=ID.map(i=>i+name(i)).join()+ready;if(k!==allKey){allKey=k;$('all').replaceChildren(...ID.map(i=>{const r=el('div','row');if(BASE.includes(i)){const q=el('span');q.id='st'+i;r.append(face(i),el('div','t',name(i)),q);return r}const q=el('select');q.id='st'+i;q.disabled=!ready;q.setAttribute('aria-label',name(i)+' 狀態');for(const v of HAND){const o=el('option','',ST[v]);o.value=v;q.append(o)}q.onchange=()=>putHost(i,{status:q.value});r.append(face(i),el('div','t',name(i)),q);
   if(!BASE.includes(i)){const x=el('button','btn soft','刪除');x.onclick=()=>{if(x.textContent==='刪除'){x.textContent='確定刪除';setTimeout(()=>x.textContent='刪除',4000);return}if(seq.includes(i))setSeq(seq.filter(y=>y!==i),1);delete H[i];ID=ID.filter(y=>y!==i);draw();send('host:'+i,null)};r.append(x)}return r}))}
- for(const i of ID){const q=$('st'+i);if(document.activeElement!==q)q.value=st(i)}}
+ for(const i of ID){const q=$('st'+i);if(BASE.includes(i))q.replaceChildren(ready?tg(i):'');else if(document.activeElement!==q)q.value=st(i)}}
 function inside(){const i=plan[open];$('ds').checked=!!days[open]?.skip;$('dsw').hidden=open<START;
  if(!i){$('din').replaceChildren();return}
  const r=el('div','row dr'),t=el('div','t',name(i)),b=(x,f)=>{const e=el('button','btn soft',x);e.onclick=f;return e};t.append(el('small','',`第 ${seq.indexOf(i)+1} 位，${time(open)}`));
@@ -291,13 +300,13 @@ build();go('order');$('try').hidden=!TRY;
 const take=o=>{H=o.hosts;days=o.days;seq=[...new Set(o.order)];seqHad=1;ID=[...BASE,...Object.keys(H).filter(i=>!BASE.includes(i)&&typeof H[i].name==='string').sort()];ready=1;draw()};
 // 另一台裝置改過的，回到這一頁或每分鐘會跟上；正在改的時候不動
 let last='';
-async function load(force){if(!key||busy&&!force)return;const o=await ask({op:'cal'});if(busy||dragging||open||sel)return;const k=JSON.stringify(o);if(force||k!==last){last=k;take(o)}}
+async function load(force){if(!key||busy&&!force)return;const again=()=>ask({op:'replies'}),[o,q]=await Promise.all([ask({op:'cal'}),again().catch(e=>{if(!key)throw e;return again()})]);if(!key||busy||dragging||open||sel)return;const k=JSON.stringify([o,q]),same=rd._k===JSON.stringify(q);if(force||k!==last){last=k;got(q);take(o);if(view==='reply')drawR(same)}else at.log=at.sum=Date.now()}
 const quiet=()=>{if(document.visibilityState==='visible'&&ready)load().catch(()=>{})};
 addEventListener('focus',quiet);document.addEventListener('visibilitychange',quiet);setInterval(quiet,60000);
 addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
-const enter=o=>{$('lock').hidden=true;$('app').hidden=$('out').hidden=false;if(o)take(o);say('')};
-function shut(){key='';try{localStorage.removeItem(KEY)}catch(e){}ready=0;H={};days={};seq=[];rd={};undo=[];if($('dlg').open)$('dlg').close();pvHide();$('app').hidden=$('out').hidden=true;$('lock').hidden=false;$('obar').hidden=true;$('rl').replaceChildren();$('wait').replaceChildren();$('pw').focus()}
-$('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb');if(b.disabled)return;b.disabled=true;b.textContent='確認中…';$('lm').textContent='';try{const o=await ask({op:'login',pw:$('pw').value.trim()});key=o.key;try{localStorage.setItem(KEY,key)}catch(e){}enter(o.cal)}catch(x){$('lm').textContent=x.message}$('pw').value='';b.disabled=false;b.textContent='進入'};
+const enter=()=>{$('lock').hidden=true;$('app').hidden=$('out').hidden=false;say('讀取中…');load(1).then(()=>say('')).catch(e=>{if(key)say(e.message)})};
+function shut(){key='';try{localStorage.removeItem(KEY)}catch(e){}ready=0;H={};days={};seq=[];rd={};LV={};last=drawn='';undo=[];if($('dlg').open)$('dlg').close();pvHide();$('app').hidden=$('out').hidden=true;$('lock').hidden=false;$('obar').hidden=true;$('rl').replaceChildren();$('wait').replaceChildren();$('pw').focus()}
+$('lf').onsubmit=async e=>{e.preventDefault();const b=$('lb');if(b.disabled)return;b.disabled=true;b.textContent='確認中…';$('lm').textContent='';try{const o=await ask({op:'login',pw:$('pw').value.trim()});key=o.key;try{localStorage.setItem(KEY,key)}catch(e){}enter()}catch(x){$('lm').textContent=x.message}$('pw').value='';b.disabled=false;b.textContent='進入'};
 $('out').onclick=()=>{ask({op:'logout'}).catch(()=>{});shut()};
-if(!key)shut();else{enter();say('讀取中…');load(1).then(()=>say('')).catch(e=>{if(key)say(e.message)})}
+if(!key)shut();else enter();
 }</script></body></html>
