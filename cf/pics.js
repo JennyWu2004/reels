@@ -21,6 +21,7 @@ export async function pic(req, env) {
   if (req.method === 'DELETE') return json({ ok: await box.drop(id, req.headers.get('X-Key') || '') });
   if (req.method !== 'GET') return new Response(null, { status: 405 });
   const b = await box.read(id);
+  if (b === 0) return new Response('Try again', { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '3' } });
   if (!b) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
   return new Response(b, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=60', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex', 'Content-Security-Policy': "default-src 'none'" } });
 }
@@ -30,7 +31,9 @@ export class Pics extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS pics (id TEXT PRIMARY KEY, k TEXT, at INTEGER, b BLOB)');
-    this.hits = new Map(); this.live = null; this.at = 0; this.job = null;
+    this.sql.exec('CREATE TABLE IF NOT EXISTS seen (n INTEGER PRIMARY KEY, at INTEGER, ids TEXT)');
+    const s = this.sql.exec('SELECT at, ids FROM seen WHERE n=1').toArray()[0];     // 上次查到的名單，重新啟動後先用這份
+    this.hits = new Map(); this.live = s ? new Set(JSON.parse(s.ids)) : null; this.at = s ? s.at : 0; this.wait = 0; this.job = null;
   }
   add(b, ip) {
     const now = Date.now(), h = (this.hits.get(ip) || []).filter(t => now - t < HOUR);
@@ -42,19 +45,26 @@ export class Pics extends DurableObject {
     return { id, key };
   }
   drop(id, key) { return this.sql.exec('DELETE FROM pics WHERE id=? AND k=? RETURNING id', id, key).toArray().length > 0; }
-  // 目前看得到的線報用了哪些照片，最多一分鐘查一次
-  async shown() {
-    if (Date.now() - this.at < +(this.env.STALE || 60e3)) return;
-    this.job = this.job || fetch(this.env.API || API, { method: 'POST', body: JSON.stringify({ f: 'social', a: [''] }) }).then(r => r.json()).then(r => {
-      this.live = new Set(['98', '99'].flatMap(n => r.ok.says[n] || []).flatMap(c => [...c.text.matchAll(/【照片#([0-9a-f]{24})/g)].map(m => m[1]))); this.at = Date.now();
-    }).catch(() => { this.at = Date.now() - 45e3; }).finally(() => { this.job = null; });
-    await this.job;
+  // 向試算表查目前看得到的線報用了哪些照片；失敗就沿用上次的名單，10 秒後再查
+  ask() {
+    if (this.job || Date.now() < this.wait) return this.job;
+    this.job = fetch(this.env.API || API, { method: 'POST', body: JSON.stringify({ f: 'social', a: [''] }), signal: AbortSignal.timeout(15e3) }).then(r => r.json()).then(r => {
+      const ids = [...new Set(['98', '99'].flatMap(n => r.ok.says[n] || []).flatMap(c => [...c.text.matchAll(/【照片#([0-9a-f]{24})/g)].map(m => m[1])))];
+      this.live = new Set(ids); this.at = Date.now();
+      this.sql.exec('INSERT OR REPLACE INTO seen VALUES (1,?,?)', this.at, JSON.stringify(ids));
+    }).catch(() => { this.wait = Date.now() + 10e3; }).finally(() => { this.job = null; });
+    return this.job;
   }
   async read(id) {
     const r = this.sql.exec('SELECT at, b FROM pics WHERE id=?', id).toArray()[0];
     if (!r) return null;
     if (Date.now() - r.at < +(this.env.FRESH || FRESH)) return r.b;      // 剛上傳、還在送出
-    await this.shown();
-    return this.live && this.live.has(id) ? r.b : null;
+    const old = Date.now() - this.at, has = () => !!this.live && this.live.has(id);
+    if (old > +(this.env.STALE || 60e3)) {
+      const j = this.ask();
+      if (!has() || old > HOUR) await j;                                   // 名單裡有就先送出，背景再更新；超過一小時沒更新才等
+      else if (j) this.ctx.waitUntil(j);
+    }
+    return has() ? r.b : Date.now() - this.at > +(this.env.STALE || 60e3) ? 0 : null;   // 0＝現在問不到，請稍後再試
   }
 }
