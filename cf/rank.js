@@ -1,0 +1,36 @@
+// 小遊戲「獵殺比爾」的命中數排行榜。測試版（try）和正式版（main）分開存，每人只留最高的一次
+import { DurableObject } from 'cloudflare:workers';
+
+const json = (v, status = 200) => Response.json(v, { status, headers: { 'Cache-Control': 'no-store' } });
+const WHO = /^(0[1-9]|[12]\d|30|n01)$/, HOUR = 3600e3;
+
+export async function rank(req, env) {
+  const u = new URL(req.url), box = env.RANK.get(env.RANK.idFromName('all'));
+  if (req.method === 'GET') return json({ list: await box.list(u.searchParams.get('b') === 'try' ? 'try' : 'main') });
+  if (req.method !== 'POST') return new Response(null, { status: 405 });
+  if (req.headers.get('Origin') !== u.origin) return json({ err: '不能從這裡送出' }, 403);
+  const t = await req.text();
+  let d; try { d = JSON.parse(t.slice(0, 500)); } catch (e) { return json({ err: '資料不對' }, 400); }
+  const n = (k, max) => Number.isInteger(d[k]) && d[k] >= 0 && d[k] <= max;
+  if (!d || !WHO.test(d.who) || !['try', 'main'].includes(d.b) || !n('hits', 5000) || !n('head', d.hits) || !n('best', d.hits) || !n('men', 99)) return json({ err: '資料不對' }, 400);
+  const r = await box.add(d, req.headers.get('CF-Connecting-IP') || '');
+  return json(r, r.err ? 429 : 200);
+}
+
+export class Rank extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql; this.seen = new Map();
+    this.sql.exec('CREATE TABLE IF NOT EXISTS rank (b TEXT, who TEXT, hits INTEGER, head INTEGER, best INTEGER, men INTEGER, at INTEGER, PRIMARY KEY (b, who))');
+  }
+  list(b) { return this.sql.exec('SELECT who, hits, head, best, men FROM rank WHERE b=? ORDER BY hits DESC, at', b).toArray(); }
+  add(d, ip) {
+    const now = Date.now(), h = (this.seen.get(ip) || []).filter(t => now - t < HOUR);
+    if (h.length >= 120) return { err: '送出太多次了，晚一點再試' };
+    h.push(now); this.seen.set(ip, h);
+    const o = this.sql.exec('SELECT hits FROM rank WHERE b=? AND who=?', d.b, d.who).toArray()[0];
+    if (o && o.hits >= d.hits) return { kept: o.hits > d.hits ? o.hits : 0, list: this.list(d.b) };
+    this.sql.exec('INSERT OR REPLACE INTO rank VALUES (?,?,?,?,?,?,?)', d.b, d.who, d.hits, d.head, d.best, d.men, now);
+    return { list: this.list(d.b) };
+  }
+}

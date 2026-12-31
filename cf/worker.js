@@ -1,7 +1,9 @@
 // 影片：靜態檔案不支援分段讀取（iPhone 需要），所以由這裡依 Range 把小段接起來送出
 import sizes from './sizes.json';
 import { pic } from './pics.js';
+import { rank } from './rank.js';
 export { Pics } from './pics.js';
+export { Rank } from './rank.js';
 
 const PART = 1 << 20;
 
@@ -35,6 +37,7 @@ async function send(env, url, no, a, b, out) {
 export default {
   async fetch(req, env, ctx) {
     if (/^\/pic(\/|$)/.test(new URL(req.url).pathname)) return pic(req, env);
+    if (new URL(req.url).pathname === '/rank') return rank(req, env);
     const no = (/^\/v\/(\d\dn?)\.mp4$/.exec(new URL(req.url).pathname) || [])[1], size = sizes[no];
     if (!size) return new Response('Not found', { status: 404 });
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
