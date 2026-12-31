@@ -5,7 +5,7 @@
   "workers_dev": true,
   // 部署前先跑 cf/build.mjs：把網頁檔複製到 dist，影片切成小段
   "build": { "command": "node cf/build.mjs" },
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/v/*", "/pic", "/pic/*", "/rank"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/v/*", "/pic", "/pic/*", "/rank", "/medal"] },
   // 證據牆的照片、小遊戲排行榜
   "durable_objects": { "bindings": [{ "name": "PICS", "class_name": "Pics" }, { "name": "RANK", "class_name": "Rank" }] },
   "migrations": [{ "tag": "pics1", "new_sqlite_classes": ["Pics"] }, { "tag": "rank1", "new_sqlite_classes": ["Rank"] }]

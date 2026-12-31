@@ -17,12 +17,29 @@ export async function rank(req, env) {
   return json(r, r.err ? 429 : 200);
 }
 
+/* 榮譽勳章：協助追捕過的人各一枚，記第一次領到的時間。只能查指定的人，不列出全部 */
+export async function medal(req, env) {
+  const u = new URL(req.url), box = env.RANK.get(env.RANK.idFromName('all'));
+  if (req.method === 'GET') {
+    const w = u.searchParams.get('who');
+    return WHO.test(w) ? json({ at: await box.medal(u.searchParams.get('b') === 'try' ? 'try' : 'main', w) }) : json({ err: '資料不對' }, 400);
+  }
+  if (req.method !== 'POST') return new Response(null, { status: 405 });
+  if (req.headers.get('Origin') !== u.origin) return json({ err: '不能從這裡送出' }, 403);
+  let d; try { d = JSON.parse((await req.text()).slice(0, 300)); } catch (e) { return json({ err: '資料不對' }, 400); }
+  if (!d || !WHO.test(d.who) || !['try', 'main'].includes(d.b) || !['hunt', 'help'].includes(d.how)) return json({ err: '資料不對' }, 400);
+  return json({ at: await box.award(d) });
+}
+
 export class Rank extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql; this.seen = new Map();
     this.sql.exec('CREATE TABLE IF NOT EXISTS rank (b TEXT, who TEXT, hits INTEGER, head INTEGER, best INTEGER, men INTEGER, at INTEGER, PRIMARY KEY (b, who))');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS medal (b TEXT, who TEXT, how TEXT, at INTEGER, PRIMARY KEY (b, who))');
   }
+  medal(b, who) { const r = this.sql.exec('SELECT at FROM medal WHERE b=? AND who=?', b, who).toArray()[0]; return r ? r.at : 0; }
+  award(d) { this.sql.exec('INSERT OR IGNORE INTO medal VALUES (?,?,?,?)', d.b, d.who, d.how, Date.now()); return this.medal(d.b, d.who); }
   list(b) { return this.sql.exec('SELECT who, hits, head, best, men FROM rank WHERE b=? ORDER BY hits DESC, at', b).toArray(); }
   add(d, ip) {
     const now = Date.now(), h = (this.seen.get(ip) || []).filter(t => now - t < HOUR);
