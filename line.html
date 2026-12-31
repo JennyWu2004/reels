@@ -3,7 +3,7 @@
 <body><img src="wanted-line.jpg" alt="林比爾通緝令" width="1024" height="538"><button type="button" disabled>傳到 LINE</button><p role="status"></p>
 <script>
 /* 傳送通緝令圖卡：LIFF 的分享功能，用按的人自己的名義傳出，整張圖可以點。ID 從 LINE Developers 的 LIFF 分頁取得，是公開的編號 */
-const ID='',SITE='https://reels.murdergentle.workers.dev/',b=document.querySelector('button'),p=document.querySelector('p');
+const ID='2013503033-7PNHF2D2',SITE='https://reels.murdergentle.workers.dev/',b=document.querySelector('button'),p=document.querySelector('p');
 const CARD={type:'flex',altText:'林比爾｜優雅謀殺・全館通緝',contents:{type:'bubble',size:'giga',body:{type:'box',layout:'vertical',paddingAll:'0px',action:{type:'uri',label:'協助通緝',uri:SITE},contents:[{type:'image',url:SITE+'wanted-line.jpg',size:'full',aspectRatio:'1024:538',aspectMode:'cover'}]}}};
 if(!ID)p.textContent='LINE 的設定還沒完成，這個頁面暫時不能用。';
 else{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onerror=()=>{p.textContent='LINE 沒有連上，請重新整理。'};s.onload=async()=>{try{await liff.init({liffId:ID,withLoginOnExternalBrowser:true});if(!liff.isLoggedIn())return liff.login();
