@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 const PART = 1 << 20, sizes = {};
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
-for (const f of ['index.html', 'form.html', 'desk.html', 'wanted.html', 'ticket.html', 'card.html', 'wanted-card3.jpg', 'wanted-line4.jpg', 'line.html', 'games.js', 'coins.json', 'img', 'try']) if (existsSync(f)) cpSync(f, 'dist/' + f, { recursive: true });
+for (const f of ['index.html', 'form.html', 'desk.html', 'wanted.html', 'ticket.html', 'card.html', 'wanted-card3.jpg', 'wanted-line4.jpg', 'line.html', 'plea.html', 'plea-card1.jpg', 'plea-line1.jpg', 'games.js', 'coins.json', 'img', 'try']) if (existsSync(f)) cpSync(f, 'dist/' + f, { recursive: true });
 for (const f of readdirSync('v').filter(f => /^\d\dn?\.mp4$/   /* 編號後面有 n：還沒換上的新版，只給測試版用 */.test(f))) {
   const no = f.slice(0, -4), b = readFileSync('v/' + f);
   sizes[no] = b.length;
