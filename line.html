@@ -4,7 +4,7 @@
 <script>
 /* 傳送通緝令圖卡：LIFF 的分享功能，用按的人自己的名義傳出，整張圖可以點。ID 從 LINE Developers 的 LIFF 分頁取得，是公開的編號 */
 const ID='',SITE='https://reels.murdergentle.workers.dev/',b=document.querySelector('button'),p=document.querySelector('p');
-const CARD={type:'flex',altText:'林比爾｜優雅謀殺・全館通緝',contents:{type:'bubble',size:'giga',body:{type:'box',layout:'vertical',paddingAll:'0px',action:{type:'uri',label:'協助通緝',uri:SITE+'#wanted'},contents:[{type:'image',url:SITE+'wanted-line.jpg',size:'full',aspectRatio:'1024:538',aspectMode:'cover'}]}}};
+const CARD={type:'flex',altText:'林比爾｜優雅謀殺・全館通緝',contents:{type:'bubble',size:'giga',body:{type:'box',layout:'vertical',paddingAll:'0px',action:{type:'uri',label:'協助通緝',uri:SITE},contents:[{type:'image',url:SITE+'wanted-line.jpg',size:'full',aspectRatio:'1024:538',aspectMode:'cover'}]}}};
 if(!ID)p.textContent='LINE 的設定還沒完成，這個頁面暫時不能用。';
 else{const s=document.createElement('script');s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';s.onerror=()=>{p.textContent='LINE 沒有連上，請重新整理。'};s.onload=async()=>{try{await liff.init({liffId:ID,withLoginOnExternalBrowser:true});if(!liff.isLoggedIn())return liff.login();
   if(!liff.isApiAvailable('shareTargetPicker')){p.textContent='這支手機的 LINE 版本不支援，請更新 LINE，或換電腦試試。';return}b.disabled=false;b.onclick=async()=>{b.disabled=true;p.textContent='';try{const r=await liff.shareTargetPicker([CARD],{isMultiple:true});p.textContent=r?'已送出。':'沒有送出。'}catch(e){p.textContent='沒有送出成功，請再試一次。（'+(e.code||e.message)+'）'}b.disabled=false}}catch(e){p.textContent='LINE 沒有連上：'+(e.code||e.message)}};document.head.append(s)}
