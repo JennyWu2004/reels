@@ -173,12 +173,13 @@ const FL=[{"no":"07","name":"小剛","v":9,"at":"2026-12-29 17:46:04"},{"no":"08
 let H={},days={},seq=[],seqHad=0,ready=0,view='order',cur=null,sel=null,open=null,undo=[],noteWas='',dragging=null,plan={},slots=[];
 const h=i=>H[i]||{},name=i=>typeof h(i).name==='string'?h(i).name:N[+i-1]||'？';
 // 主持人的狀態一律依試算表最新回覆和新版影片的上線時間判斷（live()），不用人工改；只有未建檔的人用存檔裡的狀態
-let LV={};const st=i=>BASE.includes(i)?LV[i]||'none':HAND.includes(h(i).status)?i==='n01'&&h(i).status==='new'?'making':h(i).status:'none',fin=i=>/^(final|auto)$/.test(st(i))?1:0;
+let LV={};const st=i=>BASE.includes(i)?LV[i]||'none':HAND.includes(h(i).status)?i==='n01'&&/^(new|none)$/.test(h(i).status)?LV.n01||'none':h(i).status:i==='n01'?LV.n01||'none':'none',fin=i=>/^(final|auto)$/.test(st(i))?1:0;
 const pad=t=>String(t||'').replace(/ (\d):/,' 0$1:');
 function live(){const last={},ed={},now=Date.now()>Date.parse(UNTIL);rd.sum.slice(1).forEach(r=>{if(r[0]&&/要修改|沒問題/.test(r[2]))last[String(r[0]).padStart(2,'0')]=[r[2],pad(r[3])]});
  rd.log.slice(1).forEach(r=>{const i=String(r[1]||'').padStart(2,'0'),t=pad(r[0]);if(r[3]==='要修改'&&(ed[i]||'')<t)ed[i]=t});
  LV={};for(const i of BASE){const l=last[i],f=FL.find(x=>x.no===i);
-  LV[i]=!l?(f?'wait':DEFER.includes(i)?'late':now?'auto':'none'):f&&f.at>l[1]?(f.done?'final':'wait'):l[0]==='要修改'?'edit':!ed[i]||f&&f.at>ed[i]?'final':'ask'}}
+  LV[i]=!l?(f?'wait':DEFER.includes(i)?'late':now?'auto':'none'):f&&f.at>l[1]?(f.done?'final':'wait'):l[0]==='要修改'?'edit':!ed[i]||f&&f.at>ed[i]?'final':'ask'}
+ /* 月曆裡的 n01 就是 31 比爾：狀態看他的回覆 */const b=last['31'];LV.n01=!b?'none':b[0]==='要修改'?'edit':'final'}
 // 日期由順序推算：從 START 起一天一位，跳過「不發」的日子。週一到週四 12:00，週五到週日 19:00。
 const time=s=>{const w=D(s).getDay();return w===0||w>4?'19:00':'12:00'};
 function calc(){slots=[];for(const d=D(START);iso(d)<=END;d.setDate(d.getDate()+1))if(!days[iso(d)]?.skip)slots.push(iso(d));plan={};seq.forEach((i,k)=>{if(slots[k])plan[slots[k]]=i})}
@@ -279,7 +280,7 @@ function draw(){calc();drawSeq();const now=iso(new Date());
  if(ready){if(sel)say(`要把「${name(sel)}」換到哪一天？其他人會跟著順移。`,1);else if(!$('msgx').hidden)say('')}
  if(open)inside()}
 let allKey='';
-function drawAll(){const k=ID.map(i=>i+name(i)).join()+ready;if(k!==allKey){allKey=k;$('all').replaceChildren(...ID.map(i=>{const r=el('div','row');if(BASE.includes(i)){const q=el('span');q.id='st'+i;r.append(face(i),el('div','t',name(i)),q);return r}const q=el('select');q.id='st'+i;q.disabled=!ready;q.setAttribute('aria-label',name(i)+' 狀態');for(const v of HAND){const o=el('option','',v==='new'&&i==='n01'?'影片製作中':ST[v]);o.value=v;q.append(o)}q.onchange=()=>putHost(i,{status:q.value});r.append(face(i),el('div','t',name(i)),q);
+function drawAll(){const k=ID.map(i=>i+name(i)).join()+ready;if(k!==allKey){allKey=k;$('all').replaceChildren(...ID.map(i=>{const r=el('div','row');if(BASE.includes(i)){const q=el('span');q.id='st'+i;r.append(face(i),el('div','t',name(i)),q);return r}const q=el('select');q.id='st'+i;q.disabled=!ready;q.setAttribute('aria-label',name(i)+' 狀態');for(const v of HAND){if(v==='new'&&i==='n01')continue;const o=el('option','',ST[v]);o.value=v;q.append(o)}q.onchange=()=>putHost(i,{status:q.value});r.append(face(i),el('div','t',name(i)),q);
   if(!BASE.includes(i)){const x=el('button','btn soft','刪除');x.onclick=()=>{if(x.textContent==='刪除'){x.textContent='確定刪除';setTimeout(()=>x.textContent='刪除',4000);return}if(seq.includes(i))setSeq(seq.filter(y=>y!==i),1);delete H[i];ID=ID.filter(y=>y!==i);draw();send('host:'+i,null)};r.append(x)}return r}))}
  for(const i of ID){const q=$('st'+i);if(BASE.includes(i))q.replaceChildren(ready?tg(i):'');else if(document.activeElement!==q)q.value=st(i)==='making'?'new':st(i)}}
 function inside(){const i=plan[open];$('ds').checked=!!days[open]?.skip;$('dsw').hidden=open<START;
