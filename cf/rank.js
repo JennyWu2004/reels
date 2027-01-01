@@ -3,6 +3,8 @@ import { DurableObject } from 'cloudflare:workers';
 
 const json = (v, status = 200) => Response.json(v, { status, headers: { 'Cache-Control': 'no-store' } });
 const WHO = /^(0[1-9]|[12]\d|30|n01)$/, HOUR = 3600e3;
+// 31 建檔前的編號是 n01，紀錄都算同一個人
+const one = w => w === '31' ? 'n01' : w;
 
 export async function rank(req, env) {
   const u = new URL(req.url), box = env.RANK.get(env.RANK.idFromName('all'));
@@ -11,6 +13,7 @@ export async function rank(req, env) {
   if (req.headers.get('Origin') !== u.origin) return json({ err: '不能從這裡送出' }, 403);
   const t = await req.text();
   let d; try { d = JSON.parse(t.slice(0, 500)); } catch (e) { return json({ err: '資料不對' }, 400); }
+  if (d) d.who = one(d.who);
   const n = (k, max) => Number.isInteger(d[k]) && d[k] >= 0 && d[k] <= max;
   if (!d || !WHO.test(d.who) || !['try', 'main'].includes(d.b) || !n('hits', 5000) || !n('head', d.hits) || !n('best', d.hits) || !n('men', 99)) return json({ err: '資料不對' }, 400);
   const r = await box.add(d, req.headers.get('CF-Connecting-IP') || '');
@@ -21,12 +24,13 @@ export async function rank(req, env) {
 export async function medal(req, env) {
   const u = new URL(req.url), box = env.RANK.get(env.RANK.idFromName('all'));
   if (req.method === 'GET') {
-    const w = u.searchParams.get('who');
+    const w = one(u.searchParams.get('who'));
     return WHO.test(w) ? json({ at: await box.medal(u.searchParams.get('b') === 'try' ? 'try' : 'main', w) }) : json({ err: '資料不對' }, 400);
   }
   if (req.method !== 'POST') return new Response(null, { status: 405 });
   if (req.headers.get('Origin') !== u.origin) return json({ err: '不能從這裡送出' }, 403);
   let d; try { d = JSON.parse((await req.text()).slice(0, 300)); } catch (e) { return json({ err: '資料不對' }, 400); }
+  if (d) d.who = one(d.who);
   if (!d || !WHO.test(d.who) || !['try', 'main'].includes(d.b) || !['hunt', 'help'].includes(d.how)) return json({ err: '資料不對' }, 400);
   return json({ at: await box.award(d) });
 }
@@ -40,7 +44,7 @@ export class Rank extends DurableObject {
   }
   medal(b, who) { const r = this.sql.exec('SELECT at FROM medal WHERE b=? AND who=?', b, who).toArray()[0]; return r ? r.at : 0; }
   award(d) { this.sql.exec('INSERT OR IGNORE INTO medal VALUES (?,?,?,?)', d.b, d.who, d.how, Date.now()); return this.medal(d.b, d.who); }
-  list(b) { return this.sql.exec('SELECT who, hits, head, best, men FROM rank WHERE b=? ORDER BY hits DESC, at', b).toArray(); }
+  list(b) { return this.sql.exec('SELECT who, hits, head, best, men, at FROM rank WHERE b=? ORDER BY hits DESC, at', b).toArray(); }
   add(d, ip) {
     const now = Date.now(), h = (this.seen.get(ip) || []).filter(t => now - t < HOUR);
     if (h.length >= 120) return { err: '送出太多次了，晚一點再試' };
